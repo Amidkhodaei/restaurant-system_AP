@@ -1,0 +1,8 @@
+soda
+1
+pizza
+0
+soup
+2
+sushi
+0
