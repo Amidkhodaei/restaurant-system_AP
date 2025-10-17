@@ -13,7 +13,6 @@ void MenuLinkedList::AddNode(string name, int group)
     }
     else
     {
-        ItemNode* temp = this->tail;
         tail->next = newitem;
         this->tail = newitem;
     }

@@ -1,12 +1,9 @@
 #include "Orders.h"
 
-int Order::counter = 1;
 
-
-Order::Order(string fname, string lname, int stNO, MenuLinkedList* List)
-    : firstname(fname), lastname(lname), student_number(stNO), id(counter), status(In_Progress)
+Order::Order(string fname, string lname, int stNO, int ID, MenuLinkedList* List)
+    : firstname(fname), lastname(lname), student_number(stNO), id(ID), status(In_Progress)
     {
-        counter++;
         items_in_order = new MenuLinkedList();
 
         cout << "\033[35mEnter the number(id) of items which you want and enter 0 to end your order.\033[0m\n";
@@ -42,3 +39,15 @@ Order::Order(string fname, string lname, int stNO, MenuLinkedList* List)
         system("pause");
         system("cls");
     }
+
+
+
+string Order::GetName()
+{
+    return (this->firstname + this->lastname);
+}
+
+int Order::GetStudentNO()
+{
+    return this->student_number;
+}

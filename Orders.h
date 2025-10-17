@@ -19,11 +19,12 @@ private:
     int student_number;
     Status status;
 public:
-    const int id;
-    static int counter;
+    int id;
     MenuLinkedList* items_in_order;
 
-    Order(string fname, string lname, int stNO, MenuLinkedList* List);
+    Order(string fname, string lname, int stNO, int ID, MenuLinkedList* List);
+    string GetName();
+    int GetStudentNO();
 };
 
 #endif

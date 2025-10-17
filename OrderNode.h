@@ -11,7 +11,7 @@ public:
     OrderNode* Left = nullptr;
     OrderNode* Right = nullptr;
 
-    OrderNode(string FirstName, string LastName, int StudentNO, MenuLinkedList* List);
+    OrderNode(string FirstName, string LastName, int StudentNO, int ID, MenuLinkedList* List);
 };
 
 #endif
