@@ -1,6 +1,7 @@
 #include "MenuLinkedList.h"
 
-MenuLinkedList::MenuLinkedList() : head(nullptr), tail(nullptr) {}
+MenuLinkedList::MenuLinkedList() : head(nullptr), tail(nullptr) {
+}
 
 void MenuLinkedList::AddNode(string name, int group)
 {
@@ -18,14 +19,29 @@ void MenuLinkedList::AddNode(string name, int group)
     }
 }
 
-void MenuLinkedList::ShowList()
+ItemNode* MenuLinkedList::Search_In_List(int number)
 {
-    ItemNode* current = head;
+    ItemNode* current = this->head;
+    int cnt = 1;
+    while(cnt < number)
+    {
+        current = current->next;
+        cnt++;
+    }
+    return current;
+}
+
+int MenuLinkedList::Show()
+{
+    ItemNode* current = this->head;
+    int cnt = 1;
     while(current != nullptr)
     {
-        cout << current->item.GetName() << " (" << current->item.GetCategory() << ")\n";
+        cout << cnt << "_ " << current->item.GetName() << "\n";
         current = current->next;
+        cnt++;
     }
+    return cnt-1;
 }
 
 void MenuLinkedList::SaveMenu()
@@ -38,7 +54,7 @@ void MenuLinkedList::SaveMenu()
     }
     else
     {
-        ItemNode* current = head;
+        ItemNode* current = this->head;
         while(current != nullptr)
         {
             file << current->item.GetName() << endl << current->item.GetCategory() << endl;

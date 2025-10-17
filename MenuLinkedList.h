@@ -14,7 +14,8 @@ public:
 
     MenuLinkedList();
     void AddNode(string name, int group);
-    void ShowList();
+    int Show();
+    ItemNode* Search_In_List(int number);
     void SaveMenu();
     void LoadMenu();
 };
