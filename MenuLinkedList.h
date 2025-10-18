@@ -17,6 +17,7 @@ public:
     int Show();
     ItemNode* Search_In_List(int number);
     void SaveMenu();
+    void SaveItems_In_Order();
     void LoadMenu();
 };
 

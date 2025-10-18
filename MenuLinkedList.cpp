@@ -63,6 +63,26 @@ void MenuLinkedList::SaveMenu()
     file.close();
 }
 
+void MenuLinkedList::SaveItems_In_Order()
+{
+    ofstream file("Order.txt", ios::app);
+    if(!file)
+    {
+        cout << "File not found!\n";
+        return;
+    }
+    else
+    {
+        ItemNode* current = this->head;
+        while(current != nullptr)
+        {
+            file << current->item.GetName() << endl << current->item.GetCategory() << endl;
+            current = current->next;
+        }
+    }
+    file.close();
+}
+
 void MenuLinkedList::LoadMenu()
 {
     ifstream file("Menu.txt");

@@ -1,8 +1,8 @@
 #include "Orders.h"
 
 
-Order::Order(string fname, string lname, int stNO, int ID, MenuLinkedList* List)
-    : firstname(fname), lastname(lname), student_number(stNO), id(ID), status(In_Progress)
+Order::Order(string fname, string lname, int stNO, int ID, int state, MenuLinkedList* List)
+    : firstname(fname), lastname(lname), student_number(stNO), id(ID), status(static_cast<Status>(state))
     {
         items_in_order = new MenuLinkedList();
 
@@ -40,14 +40,28 @@ Order::Order(string fname, string lname, int stNO, int ID, MenuLinkedList* List)
         system("cls");
     }
 
+Order::Order(string fname, string lname, int stNO, int ID, int state)
+    : firstname(fname), lastname(lname), student_number(stNO),
+      id(ID), status(static_cast<Status>(state)) {
+    items_in_order = new MenuLinkedList();
+}
 
-
-string Order::GetName()
+string Order::GetFirstName()
 {
-    return (this->firstname + this->lastname);
+    return this->firstname;
+}
+
+string Order::GetLastName()
+{
+    return this->lastname;
 }
 
 int Order::GetStudentNO()
 {
     return this->student_number;
+}
+
+int Order::GetStatus()
+{
+    return static_cast<int>(status);
 }

@@ -22,9 +22,13 @@ public:
     int id;
     MenuLinkedList* items_in_order;
 
-    Order(string fname, string lname, int stNO, int ID, MenuLinkedList* List);
-    string GetName();
+    Order(string fname, string lname, int stNO, int ID, int state, MenuLinkedList* List);
+    Order(string fname, string lname, int stNO, int ID, int state);
+    string GetFirstName();
     int GetStudentNO();
+    string GetLastName();
+    int GetStatus();
+    void OrderLoad(string fname, string lname, int stNO, int ID, int state);
 };
 
 #endif

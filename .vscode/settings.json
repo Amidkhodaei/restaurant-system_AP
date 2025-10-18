@@ -4,6 +4,9 @@
         "iostream": "cpp",
         "string": "cpp",
         "xstring": "cpp",
-        "xutility": "cpp"
+        "xutility": "cpp",
+        "iosfwd": "cpp",
+        "system_error": "cpp",
+        "xlocale": "cpp"
     }
 }
