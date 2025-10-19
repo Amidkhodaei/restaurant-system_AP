@@ -16,6 +16,10 @@ public:
     void ShowOrder(int n);
     void SaveOrder(int n);
     void LoadOrder();
+    void Order_Delivered(int n);
+    void Order_Canceled(int n);
+    void Order_Change(int n, MenuLinkedList* List);
+    void Show_All(int n);
 };
 
 #endif

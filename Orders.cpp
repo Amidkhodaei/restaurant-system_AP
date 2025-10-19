@@ -65,3 +65,44 @@ int Order::GetStatus()
 {
     return static_cast<int>(status);
 }
+
+void Order::Change_To_Delivered()
+{
+    this->status = Delivered;
+}
+
+void Order::Change_To_Canceled()
+{
+    this->status = Canceled;
+}
+
+void Order::Add_item_In_Order(MenuLinkedList* List)
+{
+    cout << "\033[35mEnter the number(id) of items which you want.\033[0m\n";
+    cout << "\033[36mMenu :\033[0m\n";
+    int cnt = List->Show();
+    int choice; cin >> choice;
+
+    if(choice <= 0 || choice > cnt)
+    {
+        cout << "\033[31mYour number is INVALID!\033[0m\n";
+    }
+    else
+    {
+        ItemNode* Order_Item = List->Search_In_List(choice);
+        this->items_in_order->AddNode(Order_Item->item.GetName(), Order_Item->item.GetCategory());
+        cout << this->firstname << " " << this->lastname << "\033[92m Your order has been updated.\033[0m\n";
+    }
+}
+
+void Order::Delet_item_In_Order()
+{
+    cout << "\033[35mEnter the number(id) of items which you want.\033[0m\n";
+    int cnt = this->items_in_order->Show();
+    int choice; cin >> choice;
+    if(choice <= 0 || choice > cnt)
+    {
+        cout << "\033[31mYour number is INVALID!\033[0m\n";
+    }
+    this->items_in_order->DeleteNode(choice);
+}

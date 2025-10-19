@@ -8,3 +8,7 @@ soup
 2
 sushi
 0
+burger
+0
+mohito
+1

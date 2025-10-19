@@ -9,7 +9,7 @@ using namespace std;
 enum Status {
     In_Progress,
     Delivered,
-    Cancelled
+    Canceled
 };
 
 class Order {
@@ -29,6 +29,10 @@ public:
     string GetLastName();
     int GetStatus();
     void OrderLoad(string fname, string lname, int stNO, int ID, int state);
+    void Change_To_Delivered();
+    void Change_To_Canceled();
+    void Add_item_In_Order(MenuLinkedList* List);
+    void Delet_item_In_Order();
 };
 
 #endif

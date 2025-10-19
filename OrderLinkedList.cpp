@@ -15,7 +15,7 @@ void OrderLinkedList::AddOrder(string fname, string lname, int stNO, MenuLinkedL
     }
     else
     {
-        OrderNode* current = root;
+        OrderNode* current = this->root;
         string s = "";
         int Find_Binary = cnt-1;
         while(Find_Binary > 1)
@@ -37,7 +37,7 @@ void OrderLinkedList::AddOrder(string fname, string lname, int stNO, MenuLinkedL
 
 void OrderLinkedList::ShowOrder(int n)
 {
-    OrderNode* current = root;
+    OrderNode* current = this->root;
     string s = "";
     while(n > 1)
     {
@@ -151,4 +151,137 @@ void OrderLinkedList::LoadOrder()
             else current->Right = ordernode;
         }
     }
+}
+
+void OrderLinkedList::Order_Delivered(int n)
+{
+    OrderNode* current = this->root;
+    string s = "";
+    while(n > 1)
+    {
+        if (n % 2 == 1) s += '1';
+        else s += '0';
+        n/=2;
+    }
+    reverse(s.begin(), s.end());
+    for (int i = 0 ; i < s.size() ; i++)
+    {
+        if (s[i] == '0') current = current->Left;
+        else current = current->Right;
+    }
+    if (current->order.GetStatus() == 2)
+    {
+        cout << "\033[91mYour order was Canceled.\033[0m\n";
+    }
+    else if (current->order.GetStatus() == 1)
+    {
+        cout << "\033[91mYour order has been delivered.\033[0m\n";
+    }
+    else
+    {
+        current->order.Change_To_Delivered();
+        cout << "\033[32m";
+        cout << current->order.GetFirstName() << " " << current->order.GetLastName() << "'s Order Delivered!\n";
+        cout << "\033[0m";
+    }
+}
+
+void OrderLinkedList::Order_Canceled(int n)
+{
+    OrderNode* current = this->root;
+    string s = "";
+    while(n > 1)
+    {
+        if (n % 2 == 1) s += '1';
+        else s += '0';
+        n/=2;
+    }
+    reverse(s.begin(), s.end());
+    for (int i = 0 ; i < s.size() ; i++)
+    {
+        if (s[i] == '0') current = current->Left;
+        else current = current->Right;
+    }
+    if (current->order.GetStatus() == 2)
+    {
+        cout << "\033[91mYour order was Canceled.\033[0m\n";
+    }
+    else if (current->order.GetStatus() == 1)
+    {
+        cout << "\033[91mYour order has been delivered.\033[0m\n";
+    }
+    else 
+    {
+        current->order.Change_To_Canceled();
+        cout << "\033[31m";
+        cout << current->order.GetFirstName() << " " << current->order.GetLastName() << "'s Order Canceled!\n";
+        cout << "\033[0m";
+    }
+}
+
+void OrderLinkedList::Order_Change(int n, MenuLinkedList* List)
+{
+    OrderNode* current = this->root;
+    string s = "";
+    while(n > 1)
+    {
+        if (n % 2 == 1) s += '1';
+        else s += '0';
+        n/=2;
+    }
+    reverse(s.begin(), s.end());
+    for (int i = 0 ; i < s.size() ; i++)
+    {
+        if (s[i] == '0') current = current->Left;
+        else current = current->Right;
+    }
+    if (current->order.GetStatus() == 1 || current->order.GetStatus() == 2)
+    {
+        cout << "\033[31mYour order canceled or delivered you can't change it\033[0m\n";
+        system("pause");
+        system("cls");
+        return;
+    }
+    int choice = -1;
+    while (choice != 0)
+    {
+        cout << "\033[95mChoose one of this options :\033[0m\n";
+        cout << "\033[94m1_ Delet item\033[0m\n";
+        cout << "\033[94m2_ Add item\033[0m\n";
+        cout << "\033[94m0_ Exit\033[0m\n";
+        cin >> choice;
+        system("cls");
+        if (choice == 1) current->order.Delet_item_In_Order();
+        if (choice == 2) current->order.Add_item_In_Order(List);
+        if (choice == 0) return;
+        system("pause");
+        system("cls");
+    }
+}
+
+void OrderLinkedList::Show_All(int n)
+{
+    if (n > 1) cout << string(50, '-') << endl;
+    OrderNode* current = this->root;
+    string s = "";
+    while(n > 1)
+    {
+        if (n % 2 == 1) s += '1';
+        else s += '0';
+        n/=2;
+    }
+    reverse(s.begin(), s.end());
+    for (int i = 0 ; i < s.size() ; i++)
+    {
+        if (s[i] == '0') current = current->Left;
+        else current = current->Right;
+    }
+    cout << "\033[92mFullname: \033[0m" << current->order.GetFirstName() << " " << current->order.GetLastName() << endl;
+    cout << "\033[94mStudent Number: \033[0m" << current->order.GetStudentNO() << endl;
+    cout << "\033[96mID: \033[0m" << current->order.id << endl;
+    cout << "\033[95mOrder: \033[0m\n";
+    current->order.items_in_order->MenuShow();
+    if (current->order.GetStatus() == 0)    cout << "\033[93mStatus: \033[0m" << "In_Progress" << endl;
+    if (current->order.GetStatus() == 1)    cout << "\033[93mStatus: \033[0m" << "Delivered" << endl;
+    if (current->order.GetStatus() == 2)    cout << "\033[93mStatus: \033[0m" << "Canceled" << endl;
 }
